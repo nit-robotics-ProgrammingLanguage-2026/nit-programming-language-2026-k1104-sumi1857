@@ -1,30 +1,55 @@
 #include <stdio.h>
 
-void f(int *x, int *y)
+void swapValues(int *firstValue, int *secondValue)
 {
-    int t = *x;
-    *x = *y;
-    *y = t;
+    int temp = *firstValue;
+    *firstValue = *secondValue;
+    *secondValue = temp;
 }
 
 int main(void)
 {
-    int n, a[100], i, j, k;
-    if (scanf("%d", &n) != 1) return 0;
-    for (i = 0; i < n; i++) scanf("%d", &a[i]);
-    for (i = 0; i < n - 1; i++)
+    int nunberCount;
+    int numbers[100];
+    
+    if(scanf("%d",&numberCount)!= 1)
     {
-        k = i;
-        for (j = i + 1; j < n; j++)
-        {
-            if (a[j] < a[k]) k = j;
-        }
-        if (k != i) f(&a[i], &a[k]);
+        return 0;
     }
-    for (i = 0; i < n; i++)
+
+    /*配列の値を読み込む*/
+    
+    for (int inputIndex = 0; inputIndex < numberCount; inputIndex++)
     {
-        printf("%d", a[i]);
-        if (i < n - 1) printf(" ");
+            scanf("%d", &numbers[inputIndex]);
+    }
+
+    /*選択ソートで昇順に並べ替える*/
+    for (int currentPosition = 0; currentPosition < numberCount - 1; currentPosition++)
+    {
+        int minimumIndex = currentPosition;
+        
+        for (int searchIndex = currentPosition + 1; searchIndex < numberCount; searchIndex++)
+        {
+            if (numbers[searchIndex] < numbers[minimumIndex]) 
+            {
+                minimumIndex = searchIndex;
+            }
+        }
+        if (minimumIndex != currentPosition)
+        {
+            swapValues(&numbers[currentPosition], &numbers[minimumIndex]);
+        }
+    }
+    /*整列結果を入力する*/
+    for (int outputIndex = 0; outputIndex < numberCount; outputIndex++)
+    {
+        printf("%d", numbers[outputIndex]);
+        
+        if (outputIndex < numberCount - 1)
+        {
+            printf(" ");
+        }
     }
     printf("\n");
     return 0;
