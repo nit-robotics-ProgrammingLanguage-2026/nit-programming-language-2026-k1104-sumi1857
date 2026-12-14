@@ -9,7 +9,7 @@ void swapValues(int *firstValue, int *secondValue)
 
 int main(void)
 {
-    int nunberCount;
+    int numberCount;
     int numbers[100];
     
     if(scanf("%d",&numberCount)!= 1)
